@@ -8,6 +8,7 @@ export async function startCutscene(){
   let posterizeInstance = null;
   let transitionStarted = false;
   let zoomRafId = null;
+  let birdsStopped = false;
 
   const handleSkip = () => {
       if (transitionStarted) return;
@@ -15,7 +16,11 @@ export async function startCutscene(){
         cancelAnimationFrame(zoomRafId);
         zoomRafId = null;
       }
-      stopBirds();
+      if (!birdsStopped) {
+        // Don't freeze birds, just fade them with the scene
+        stopBirds(false); 
+        birdsStopped = true;
+      }
       goNext();
   };
 
@@ -23,9 +28,12 @@ export async function startCutscene(){
     loading.style.display='none'; 
     posterizeInstance = applyPosterizeToImage(canvas, img, 5.0, 0.12); 
     posterizeInstance.setFogCoverage(0.45); // Set initial fog level for first scene
-    canvas.classList.add('reveal'); 
+    canvas.classList.add('reveal', 'fade-in-long'); 
     img.style.display='none'; 
-    animateBirds(()=>goNext()); 
+    animateBirds(()=>{
+      birdsStopped = true;
+      goNext();
+    }); 
     cs.addEventListener('click', handleSkip, { once: true });
   };
   img.src='cutscene_landscape.png';
@@ -39,19 +47,29 @@ export async function startCutscene(){
     transitionStarted = true;
     cs.removeEventListener('click', handleSkip);
 
-    canvas.classList.remove('reveal');
-    await new Promise(r=>setTimeout(r, 1200));
+    canvas.classList.remove('reveal', 'fade-in-long');
+    
+    if (!birdsStopped) {
+        stopBirds(false);
+        birdsStopped = true;
+    }
+    
+    await new Promise(r=>setTimeout(r, 2000)); // Wait for fade out to complete
+
+    const flockContainer = document.getElementById('bird-flock');
+    if (flockContainer) {
+        flockContainer.innerHTML = '';
+    }
+    if (zoomRafId) {
+        cancelAnimationFrame(zoomRafId);
+        zoomRafId = null;
+    }
+
     if (posterizeInstance) { try{ posterizeInstance.cleanup(); }catch{} }
     const img2 = new Image(); img2.alt='Cutscene scene 2 - roadside and distant ruins';
     const canvasWrapper = document.getElementById('cutscene-canvas-wrapper');
     img2.onload = ()=>{ 
       posterizeInstance = applyPosterizeToImage(canvas, img2, 5.0, 0.12); 
-      
-      const dashboardContainer = document.getElementById('dashboard-container');
-      if (dashboardContainer) {
-          dashboardContainer.classList.add('visible');
-      }
-
       requestAnimationFrame(()=>{ 
         canvas.classList.add('reveal', 'drive-zoom'); 
         
