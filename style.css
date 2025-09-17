@@ -620,7 +620,7 @@ h1 .not-word.pulse-red { animation: notPulse 1.2s ease; }
 
 #dashboard-container {
     position: absolute;
-    bottom: -15vh;
+    bottom: -12vh;
     left: 50%;
     width: 25vw;
     z-index: 3;
