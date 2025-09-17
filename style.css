@@ -620,11 +620,11 @@ h1 .not-word.pulse-red { animation: notPulse 1.2s ease; }
 
 #dashboard-overlay {
     position: absolute;
-    bottom: -8vh;
-    left: 10%;
-    width: 80%;
+    bottom: -15vh;
+    left: 25%;
+    width: 50%;
     height: auto;
-    object-fit: cover;
+    object-fit: contain;
     object-position: bottom;
     z-index: 3;
     pointer-events: none;
