@@ -47,12 +47,10 @@ export async function startCutscene(){
     img2.onload = ()=>{ 
       posterizeInstance = applyPosterizeToImage(canvas, img2, 5.0, 0.12); 
       
-      const dashboardOverlay = document.createElement('img');
-      dashboardOverlay.src = 'car_dashboard_overlay.png';
-      dashboardOverlay.id = 'dashboard-overlay';
-      dashboardOverlay.alt = '';
-      dashboardOverlay.setAttribute('aria-hidden', 'true');
-      cs.appendChild(dashboardOverlay);
+      const dashboardContainer = document.getElementById('dashboard-container');
+      if (dashboardContainer) {
+          dashboardContainer.classList.add('visible');
+      }
 
       requestAnimationFrame(()=>{ 
         canvas.classList.add('reveal', 'drive-zoom'); 
