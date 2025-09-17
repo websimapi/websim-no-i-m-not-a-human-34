@@ -51,9 +51,9 @@ export async function startCutscene(){
         
         let scale = 1.0;
         let lastTime = performance.now();
-        const zoomSpeed = 0.07; // Adjust this value to control zoom speed (scale increase per second)
+        const zoomSpeed = 0.1; // Adjust this value to control zoom speed (scale increase per second)
         const fogStartTime = performance.now();
-        const fogDuration = 20000; // 20 seconds for fog to cover everything
+        const fogDuration = 30000; // 30 seconds for fog to cover everything
 
         function zoomLoop(currentTime) {
           const deltaTime = (currentTime - lastTime) / 1000; // time in seconds
